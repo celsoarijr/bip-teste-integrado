@@ -1,0 +1,40 @@
+.page-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  // 1. Add a light background to the page to create contrast with the white cards
+  background-color: #f5f5f5;
+  min-height: 100vh; // Ensure it covers the full height
+}
+
+.filter-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  // 2. Add a solid border for definition
+  border: 1px solid #bdbdbd;
+
+  .title-icon {
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 16px;
+
+    .filter-item {
+      flex: 1;
+      min-width: 250px;
+    }
+  }
+}
+
+.table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  // 3. Add border and ensure background is white
+  border: 1px solid #bdbdbd;
+  background-color: white;
+}

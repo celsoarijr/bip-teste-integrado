@@ -1,0 +1,36 @@
+<div class="page-container">
+  <h1>Nova Transferência (Via EJB)</h1>
+
+  <mat-card class="form-card">
+    <mat-form-field appearance="fill">
+      <mat-label>Benefício Origem</mat-label>
+      <mat-select [(ngModel)]="selectedOrigem">
+        <mat-option *ngFor="let b of beneficios" [value]="b.id">
+          {{b.nome}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Benefício Destino</mat-label>
+      <mat-select [(ngModel)]="selectedDestino">
+        <mat-option *ngFor="let b of beneficios" [value]="b.id">
+          {{b.nome}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Valor</mat-label>
+      <input matInput type="number" [(ngModel)]="valor" placeholder="0.00">
+    </mat-form-field>
+
+    <button mat-raised-button color="accent" (click)="processar()">
+      Processar no EJB
+    </button>
+
+    <p *ngIf="message" class="status-msg" [class.error]="message.startsWith('Erro')">
+      {{ message }}
+    </p>
+  </mat-card>
+</div>

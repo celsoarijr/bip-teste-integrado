@@ -1,0 +1,52 @@
+.page-container {
+  padding: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.status-card {
+  border-radius: 12px;
+  border: 1px solid #bdbdbd;
+
+  .title-icon {
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+}
+
+// Status Colors
+.success-icon {
+  color: #4caf50; // Green
+}
+
+.warning-icon {
+  color: #ff9800; // Orange
+}
+
+.info-icon {
+  color: #2196f3; // Blue
+}
+
+// Helper to allow multi-line text in mat-list
+.wrap-text {
+  white-space: normal !important;
+  line-height: 1.5;
+  margin-top: 4px;
+  display: block;
+  color: rgba(0, 0, 0, 0.6);
+
+  code {
+    background-color: #e0e0e0;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+}
+
+mat-list-item {
+  height: auto !important; // Allow item to grow
+  padding-top: 12px;
+  padding-bottom: 12px;
+}

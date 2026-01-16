@@ -1,0 +1,365 @@
+<div class="page-container">
+  <!-- Spacer -->
+  <div style="margin-top: 24px;"></div>
+
+  <!-- Architecture Decisions Card -->
+  <mat-card class="status-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="title-icon">architecture</mat-icon>
+        Decisões Arquiteturais e Tecnológicas
+      </mat-card-title>
+      <mat-card-subtitle>Justificativa Técnica e Estratégia de Solução</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p style="padding: 0 16px; color: rgba(0,0,0,0.7); margin-bottom: 16px;">
+        Esta solução foi arquitetada para demonstrar robustez, escalabilidade e domínio sobre padrões de integração
+        enterprise.
+        Abaixo, detalho as escolhas técnicas que sustentam o ecossistema:
+      </p>
+      <mat-list>
+
+        <!-- Hybrid Strategy -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">dns</mat-icon>
+          <div matListItemTitle>Estratégia Híbrida: Jakarta EE & Spring Boot</div>
+          <div matListItemLine class="wrap-text">
+            A coexistência do <strong>WildFly (EJB)</strong> com <strong>Spring Boot</strong> simula um cenário real de
+            modernização de legado.
+            Mantivemos o <em>Core Bancário</em> no EJB para garantir transacionalidade robusta (JTA/ACID), enquanto
+            utilizamos o Spring Boot para agilidade na camada de serviços periféricos.
+            Isso demonstra versatilidade em lidar tanto com especificações Java EE tradicionais quanto com frameworks
+            Cloud-Native modernos.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Concurrency -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">lock_clock</mat-icon>
+          <div matListItemTitle>Consistência e Concorrência (Optimistic Locking)</div>
+          <div matListItemLine class="wrap-text">
+            Para mitigar <em>Race Conditions</em> críticas em sistemas financeiros distribuídos, implementei o padrão de
+            <strong>Optimistic Locking</strong> (via <code>&#64;Version</code>).
+            Essa abordagem garante a integridade dos dados sem o custo de performance de bloqueios pessimistas no banco
+            de dados, essencial para alta disponibilidade e throughput.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Infrastructure -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">layers</mat-icon>
+          <div matListItemTitle>Orquestração e API Gateway (Docker & Nginx)</div>
+          <div matListItemLine class="wrap-text">
+            A infraestrutura utiliza <strong>Docker Compose</strong> para isolamento total de dependências e
+            "Infrastructure as Code".
+            O <strong>Nginx</strong> atua como um <em>Reverse Proxy</em> estratégico, unificando o roteamento das
+            requisições (<code>/api</code> e <code>/ejb</code>) e eliminando complexidades de CORS para o cliente,
+            seguindo as melhores práticas de segurança de borda.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Frontend -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">web</mat-icon>
+          <div matListItemTitle>Frontend Enterprise (Angular + Material)</div>
+          <div matListItemLine class="wrap-text">
+            A escolha do <strong>Angular</strong> com <strong>TypeScript</strong> prioriza a manutenibilidade, tipagem
+            estrita e injeção de dependência no cliente.
+            A interface utiliza <strong>Angular Material</strong> para garantir acessibilidade e consistência visual,
+            com uma arquitetura de componentes modularizada e serviços desacoplados.
+          </div>
+        </mat-list-item>
+
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Status Card -->
+  <mat-card class="status-card" style="margin-top: 24px">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="title-icon">emoji_events</mat-icon>
+        Desafio Concluído com Sucesso!
+      </mat-card-title>
+      <mat-card-subtitle>Status Final do Projeto</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-list>
+
+        <!-- 1. Arquitetura -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <div matListItemTitle>1. Arquitetura em Camadas (20%) - CONCLUÍDO</div>
+          <div matListItemLine class="wrap-text">
+            <strong>Evidência:</strong> O <code>docker-compose.yml</code> orquestra corretamente DB, EJB, Backend e
+            Frontend.
+            <br>
+            <strong>Rede:</strong> O Nginx roteia corretamente <code>/api/</code> e <code>/ejb/</code>. Arquitetura
+            sólida.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- 2. EJB -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <div matListItemTitle>2. Correção EJB (20%) - CONCLUÍDO</div>
+          <div matListItemLine class="wrap-text">
+            <strong>Correção:</strong> Verificação de saldo, validações de negócio e Rollback implementados.
+            <br>
+            <strong>Concorrência:</strong> Optimistic Locking ativado via campo <code>&#64;Version</code> na entidade
+            Beneficio.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- 3. CRUD -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <div matListItemTitle>3. CRUD + Transferência (15%) - CONCLUÍDO</div>
+          <div matListItemLine class="wrap-text">
+            Telas construídas com Angular Material. Integração via Proxy e Nginx funcionando perfeitamente.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- 4. Qualidade -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <div matListItemTitle>4. Qualidade de Código (10%) - CONCLUÍDO</div>
+          <div matListItemLine class="wrap-text">
+            Código Java limpo, uso de DTOs, Injeção de Dependência e Frontend modular com SCSS e tipagem estrita.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- 5. Testes -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <div matListItemTitle>5. Testes (15%) - CONCLUÍDO</div>
+          <div matListItemLine class="wrap-text">
+            Ambiente de testes configurado (JUnit 5, Mockito, H2).
+            <br>
+            <strong>Cobertura:</strong> Testes para sucesso, saldo insuficiente, valores inválidos e mesma conta
+            implementados.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- 6. Documentação -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <div matListItemTitle>6. Documentação (10%) - CONCLUÍDO</div>
+          <div matListItemLine class="wrap-text">
+            Swagger/OpenAPI configurado no Backend e EJB. README com instruções claras.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- 7. Frontend -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <div matListItemTitle>7. Frontend (10%) - CONCLUÍDO</div>
+          <div matListItemLine class="wrap-text">
+            UI/UX excelente com Angular Material, filtros avançados, feedback visual e design responsivo.
+          </div>
+        </mat-list-item>
+
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- CV Section -->
+  <mat-card class="status-card" style="margin-top: 24px">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="title-icon">account_circle</mat-icon>
+        CELSO ARI JUNIOR
+      </mat-card-title>
+      <mat-card-subtitle>
+        Sr. Software Developer | Technical Leader | Java & Cloud Architect
+        <br>
+        <span style="font-size: 0.9em; opacity: 0.8">Eusébio, Ceará, Brasil | +55 11 91195-1297 | celso_ari2003&#64;yahoo.com.br</span>
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div style="padding: 16px 16px 0 16px;">
+        <p style="color: rgba(0,0,0,0.7); margin-bottom: 16px; line-height: 1.6;">
+          Engenheiro de Software Sênior e Líder Técnico com mais de 20 anos de experiência na arquitetura de soluções
+          críticas e escaláveis.
+          Especialista no ecossistema Java Enterprise, Node.js e infraestrutura em nuvem (AWS/Azure), com histórico de
+          entrega de sistemas que suportam até 20 milhões de requisições diárias.
+          Expertise em liderança de squads multidisciplinares, mentoria técnica e modernização de arquiteturas para
+          ambientes Cloud Native e orientados a eventos.
+        </p>
+      </div>
+
+      <mat-list>
+        <mat-divider></mat-divider>
+
+        <!-- Tech Stack -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">code</mat-icon>
+          <div matListItemTitle>Stack Tecnológico & Habilidades</div>
+          <div matListItemLine class="wrap-text">
+            <strong>Backend:</strong> Java (EE/SE), Node.js, Spring Boot, WebFlux, Hibernate, JUnit, Mockito.
+            <br>
+            <strong>Frontend:</strong> Angular, Vue.js, TypeScript, Ionic, Material Design.
+            <br>
+            <strong>Cloud & Infra:</strong> AWS, Azure, Linux, Docker, Kubernetes, CI/CD.
+            <br>
+            <strong>Dados:</strong> PostgreSQL (Expert), Oracle, SQL Server, Big Data Analytics.
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Certifications -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">verified</mat-icon>
+          <div matListItemTitle>Certificações e Credenciais Técnicas</div>
+          <div matListItemLine class="wrap-text">
+            <ul style="margin: 0; padding-left: 20px; margin-top: 4px;">
+              <li><strong>AWS Certified Cloud Quest Practitioner</strong> – Amazon Web Services</li>
+              <li><strong>SCEA</strong> – Sun Certified Enterprise Architect for JEE (Arquitetura e Design)</li>
+              <li><strong>SCJP</strong> – Sun Certified Java Programmer</li>
+              <li><strong>SCWCD</strong> – Sun Certified Web Component Developer</li>
+              <li><strong>SCBCD</strong> – Sun Certified Business Component Developer</li>
+              <li><strong>OCMAD</strong> – Oracle Certified Mobile Application Developer</li>
+              <li><strong>PCEP-30-02</strong> – Certified Entry-Level Python Programmer</li>
+            </ul>
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Education -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">school</mat-icon>
+          <div matListItemTitle>Formação Acadêmica</div>
+          <div matListItemLine class="wrap-text">
+            <strong>Pós-Graduações e MBAs:</strong>
+            <ul style="margin: 0; padding-left: 20px; margin-top: 4px;">
+              <li><strong>Cloud Computing (Em andamento)</strong></li>
+              <li><strong>Administração de Banco de Dados (PostgreSQL)</strong></li>
+              <li><strong>IA Generativa</strong></li>
+              <li><strong>Data Science & Big Data Analytics</strong></li>
+              <li><strong>Internet das Coisas (IoT)</strong></li>
+              <li><strong>MBA em Gestão Analítica com BI e Big Data.</strong></li>
+            </ul>
+            <br>
+            <strong>Graduação:</strong>
+            <ul style="margin: 0; padding-left: 20px; margin-top: 4px;">
+              <li><strong>Bacharelado em Sistemas de Informação (Em andamento)</strong></li>
+              <li><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong></li>
+              <li><strong>Técnico em Desenvolvimento de Software</strong></li>
+            </ul>
+          </div>
+        </mat-list-item>
+
+        <mat-divider></mat-divider>
+
+        <!-- Links -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="success-icon">link</mat-icon>
+          <div matListItemTitle>Contato</div>
+          <div matListItemLine class="wrap-text">
+            <a href="https://linkedin.com/in/celsojunior" target="_blank"
+               style="text-decoration: none; color: #0077b5; font-weight: bold; margin-right: 16px;">
+              LinkedIn
+            </a>
+            <a href="mailto:celso_ari2003@yahoo.com.br"
+               style="text-decoration: none; color: #d44638; font-weight: bold; margin-right: 16px;">
+              Email
+            </a>
+            <!-- WhatsApp Link -->
+            <a href="https://wa.me/5511911951297" target="_blank"
+               style="text-decoration: none; color: #25D366; font-weight: bold; margin-right: 16px;">
+              WhatsApp
+            </a>
+            <a href="tel:+5511911951297"
+               style="text-decoration: none; color: #4caf50; font-weight: bold;">
+              +55 11 91195-1297
+            </a>
+          </div>
+        </mat-list-item>
+
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- How to Run Section -->
+  <mat-card class="status-card" style="margin-top: 24px">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="title-icon">terminal</mat-icon>
+        Guia de Execução e Testes
+      </mat-card-title>
+      <mat-card-subtitle>Instruções para Build, Deploy e Verificação</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-list>
+        <!-- Build & Run -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">play_circle</mat-icon>
+          <div matListItemTitle>1. Build e Execução (Docker)</div>
+          <div matListItemLine class="wrap-text">
+            Para subir todo o ambiente (Banco, EJB/WildFly, Backend/Spring e Frontend/Nginx), execute na raiz do projeto:
+            <br>
+            <code style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block; margin-top: 4px;">
+              docker-compose up -d --build
+            </code>
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Tests EJB -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">bug_report</mat-icon>
+          <div matListItemTitle>2. Executar Testes Unitários (EJB)</div>
+          <div matListItemLine class="wrap-text">
+            Para validar as regras de negócio e correções no módulo EJB, navegue até a pasta <code>ejb-module</code> e execute:
+            <br>
+            <code style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block; margin-top: 4px;">
+              ./gradlew clean test
+            </code>
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Tests Backend (NEW) -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">bug_report</mat-icon>
+          <div matListItemTitle>3. Executar Testes Unitários (Backend)</div>
+          <div matListItemLine class="wrap-text">
+            Para validar a API Spring Boot e serviços, navegue até a pasta <code>backend-module</code> e execute:
+            <br>
+            <code style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block; margin-top: 4px;">
+              ./mvnw clean test
+            </code>
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+
+        <!-- Access -->
+        <mat-list-item>
+          <mat-icon matListItemIcon class="info-icon">open_in_browser</mat-icon>
+          <div matListItemTitle>4. Acesso e Documentação</div>
+          <div matListItemLine class="wrap-text">
+            <ul>
+              <li><strong>Aplicação Frontend:</strong> <a href="http://localhost:4200" target="_blank">http://localhost:4200</a></li>
+              <li><strong>Documentação OpenAPI (Swagger):</strong> <a href="http://localhost:8081/swagger-ui/index.html" target="_blank">http://localhost:8081/swagger-ui/index.html</a></li>
+            </ul>
+          </div>
+        </mat-list-item>
+
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+</div>

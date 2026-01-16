@@ -1,0 +1,6 @@
+plugins {
+    // This plugin configures the repositories to download JDKs automatically
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}
+
+rootProject.name = 'ejb-module'

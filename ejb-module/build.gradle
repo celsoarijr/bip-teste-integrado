@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Jakarta EE 10 API (Provided by WildFly at runtime)
+    compileOnly 'jakarta.platform:jakarta.jakartaee-api:10.0.0'
+
+    // --- TEST DEPENDENCIES ---
+
+    // JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.1'
+
+    // H2 Database (In-memory DB for tests)
+    testImplementation 'com.h2database:h2:2.2.224'
+
+    // Hibernate Core (Required to run JPA in unit tests outside of WildFly)
+    testImplementation 'org.hibernate.orm:hibernate-core:6.4.1.Final'
+
+    // Jakarta Persistence API
+    testImplementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+
+    // EJB API (for @Stateless)
+    testImplementation 'jakarta.ejb:jakarta.ejb-api:4.0.1'
+
+    // JAX-RS API (Required for Response, @Path, etc. in tests)
+    testImplementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
+
+    // --- FIX: JAX-RS Implementation for Tests ---
+    // This fixes the ClassNotFoundException when calling Response.ok()
+    testRuntimeOnly 'org.jboss.resteasy:resteasy-core:6.2.7.Final'
+
+    // Mockito
+    testImplementation 'org.mockito:mockito-core:5.7.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.7.0'
+    // Add this for OpenAPI annotations (@OpenAPIDefinition, @Operation, etc.)
+    compileOnly 'org.eclipse.microprofile.openapi:microprofile-openapi-api:3.1'
+
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}

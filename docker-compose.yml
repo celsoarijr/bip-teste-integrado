@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # 1. Database
+  db:
+    image: postgres:15-alpine
+    container_name: bip-db
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      # Automatically runs your schema and seed scripts on first startup
+      - ./db:/docker-entrypoint-initdb.d
+    # Healthcheck ensures dependent services wait for Postgres to be ready
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d appdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. EJB Service (WildFly)
+  ejb:
+    build: ./ejb-module
+    container_name: bip-ejb
+    ports:
+      - "8080:8080" # Application port
+      - "9990:9990" # Management port
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: user
+      DB_PASS: password
+      POSTGRES_DB: appdb
+      # Ensure WildFly binds to all interfaces so Docker can map ports
+      JAVA_OPTS: "-Djboss.bind.address=0.0.0.0 -Djboss.bind.address.management=0.0.0.0"
+
+  # 3. Backend (Spring Boot)
+  backend:
+    build: ./backend-module
+    container_name: bip-backend
+    ports:
+      - "8081:8081"
+    depends_on:
+      db:
+        condition: service_healthy
+      ejb:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/appdb
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: password
+      # URL to communicate with the EJB service
+      EJB_SERVICE_URL: http://ejb:8080
+
+  # 4. Frontend (Angular)
+  frontend:
+    build: ./frontend
+    container_name: bip-frontend
+    ports:
+      - "4200:80" # Maps localhost:4200 to Nginx port 80
+    depends_on:
+      - backend

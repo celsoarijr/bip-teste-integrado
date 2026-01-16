@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <!-- The name 'EjbPU' can be anything, but we use it to reference the unit if needed -->
+    <persistence-unit name="EjbPU" transaction-type="JTA">
+
+        <!-- This JNDI name MUST match the datasource configured in your Dockerfile/WildFly -->
+        <jta-data-source>java:jboss/datasources/PostgresDS</jta-data-source>
+
+        <!-- Register your Entities -->
+        <class>com.example.ejb.entity.Beneficio</class>
+        <class>com.example.ejb.entity.Transferencia</class>
+
+        <properties>
+            <!--
+               'update': Automatically adds columns (like the new @Version field)
+               to the table created by your schema.sql without wiping the data.
+            -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="update"/>
+
+            <!-- Show SQL in logs for debugging -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Dialect for PostgreSQL -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+        </properties>
+    </persistence-unit>
+</persistence>
