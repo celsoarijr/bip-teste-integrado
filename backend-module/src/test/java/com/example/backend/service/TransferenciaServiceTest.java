@@ -21,9 +21,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class TransferenciaServiceTest {
@@ -44,25 +49,25 @@ class TransferenciaServiceTest {
     @DisplayName("Should return all transferencias")
     void testFindAll() {
         // 1. Prepare Data
-        Beneficio origem = new Beneficio(1L, "Origem", "Desc", new BigDecimal("100.00"), true);
-        Beneficio destino = new Beneficio(2L, "Destino", "Desc", new BigDecimal("100.00"), true);
+        final Beneficio origem = new Beneficio(1L, "Origem", "Desc", new BigDecimal("100.00"), true);
+        final Beneficio destino = new Beneficio(2L, "Destino", "Desc", new BigDecimal("100.00"), true);
 
-        Transferencia t1 = new Transferencia(1L, LocalDateTime.now(), new BigDecimal("10.00"), origem, destino);
-        Transferencia t2 = new Transferencia(2L, LocalDateTime.now(), new BigDecimal("20.00"), origem, destino);
+        final Transferencia t1 = new Transferencia(1L, LocalDateTime.now(), new BigDecimal("10.00"), origem, destino);
+        final Transferencia t2 = new Transferencia(2L, LocalDateTime.now(), new BigDecimal("20.00"), origem, destino);
 
         // 2. Mock Behavior
         when(repository.findAll()).thenReturn(Arrays.asList(t1, t2));
 
         when(mapper.toDTO(any(Transferencia.class))).thenAnswer(invocation -> {
-            Transferencia entity = invocation.getArgument(0);
-            TransferenciaDTO dto = new TransferenciaDTO();
+            final Transferencia entity = invocation.getArgument(0);
+            final TransferenciaDTO dto = new TransferenciaDTO();
             dto.setId(entity.getId());
             dto.setValor(entity.getValor());
             return dto;
         });
 
         // 3. Execute
-        List<TransferenciaDTO> result = service.findAll();
+        final List<TransferenciaDTO> result = service.findAll();
 
         // 4. Verify
         assertNotNull(result);
@@ -74,12 +79,12 @@ class TransferenciaServiceTest {
     @DisplayName("Should perform transfer successfully")
     void testRealizarTransferenciaSuccess() {
         // 1. Prepare Data
-        Long origemId = 1L;
-        Long destinoId = 2L;
-        BigDecimal valorTransferencia = new BigDecimal("50.00");
+        final Long origemId = 1L;
+        final Long destinoId = 2L;
+        final BigDecimal valorTransferencia = new BigDecimal("50.00");
 
-        Beneficio origem = new Beneficio(origemId, "Origem", "Desc", new BigDecimal("100.00"), true);
-        Beneficio destino = new Beneficio(destinoId, "Destino", "Desc", new BigDecimal("50.00"), true);
+        final Beneficio origem = new Beneficio(origemId, "Origem", "Desc", new BigDecimal("100.00"), true);
+        final Beneficio destino = new Beneficio(destinoId, "Destino", "Desc", new BigDecimal("50.00"), true);
 
         // 2. Mock Behavior
         when(beneficioRepository.findById(origemId)).thenReturn(Optional.of(origem));
@@ -87,22 +92,22 @@ class TransferenciaServiceTest {
 
         // Mock saving the transfer history
         when(repository.save(any(Transferencia.class))).thenAnswer(invocation -> {
-            Transferencia t = invocation.getArgument(0);
+            final Transferencia t = invocation.getArgument(0);
             t.setId(100L); // Simulate DB ID generation
             return t;
         });
 
         // Mock Mapper
         when(mapper.toDTO(any(Transferencia.class))).thenAnswer(invocation -> {
-            Transferencia t = invocation.getArgument(0);
-            TransferenciaDTO dto = new TransferenciaDTO();
+            final Transferencia t = invocation.getArgument(0);
+            final TransferenciaDTO dto = new TransferenciaDTO();
             dto.setId(t.getId());
             dto.setValor(t.getValor());
             return dto;
         });
 
         // 3. Execute
-        TransferenciaDTO result = service.realizarTransferencia(origemId, destinoId, valorTransferencia);
+        final TransferenciaDTO result = service.realizarTransferencia(origemId, destinoId, valorTransferencia);
 
         // 4. Verify
         assertNotNull(result);
@@ -156,7 +161,7 @@ class TransferenciaServiceTest {
     @Test
     @DisplayName("Should throw exception when destination account not found")
     void testRealizarTransferenciaDestinoNotFound() {
-        Beneficio origem = new Beneficio(1L, "Origem", "Desc", new BigDecimal("100.00"), true);
+        final Beneficio origem = new Beneficio(1L, "Origem", "Desc", new BigDecimal("100.00"), true);
         when(beneficioRepository.findById(1L)).thenReturn(Optional.of(origem));
         when(beneficioRepository.findById(2L)).thenReturn(Optional.empty());
 
@@ -169,14 +174,14 @@ class TransferenciaServiceTest {
     @DisplayName("Should throw exception when balance is insufficient")
     void testRealizarTransferenciaInsufficientBalance() {
         // 1. Prepare Data (Balance 10, Transfer 50)
-        Beneficio origem = new Beneficio(1L, "Origem", "Desc", new BigDecimal("10.00"), true);
-        Beneficio destino = new Beneficio(2L, "Destino", "Desc", new BigDecimal("50.00"), true);
+        final Beneficio origem = new Beneficio(1L, "Origem", "Desc", new BigDecimal("10.00"), true);
+        final Beneficio destino = new Beneficio(2L, "Destino", "Desc", new BigDecimal("50.00"), true);
 
         when(beneficioRepository.findById(1L)).thenReturn(Optional.of(origem));
         when(beneficioRepository.findById(2L)).thenReturn(Optional.of(destino));
 
         // 2. Execute & Verify
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
+        final IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
                 service.realizarTransferencia(1L, 2L, new BigDecimal("50.00"))
         );
 

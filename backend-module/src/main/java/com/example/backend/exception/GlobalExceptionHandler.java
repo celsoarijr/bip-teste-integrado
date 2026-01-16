@@ -22,27 +22,27 @@ public class GlobalExceptionHandler {
     // 1. Handle 404 - Resource Not Found
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Object> handleResourceNotFoundException(
-            ResourceNotFoundException ex, WebRequest request) {
+            final ResourceNotFoundException ex, final WebRequest request) {
         return buildErrorResponse(HttpStatus.NOT_FOUND, "Resource Not Found", ex.getMessage(), request);
     }
 
     // 2. Handle 400 - IllegalArgumentException (Added this to fix the test)
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Object> handleIllegalArgumentException(
-            IllegalArgumentException ex, WebRequest request) {
+            final IllegalArgumentException ex, final WebRequest request) {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "Bad Request", ex.getMessage(), request);
     }
 
     // 3. Handle 400 - Validation Errors
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Object> handleValidationExceptions(
-            MethodArgumentNotValidException ex, WebRequest request) {
+            final MethodArgumentNotValidException ex, final WebRequest request) {
 
-        Map<String, String> errors = new HashMap<>();
+        final Map<String, String> errors = new HashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(error ->
                 errors.put(error.getField(), error.getDefaultMessage()));
 
-        Map<String, Object> body = new LinkedHashMap<>();
+        final Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", LocalDateTime.now());
         body.put("status", HttpStatus.BAD_REQUEST.value());
         body.put("error", "Validation Error");
@@ -56,15 +56,15 @@ public class GlobalExceptionHandler {
     // 4. Handle 400 - Malformed JSON
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Object> handleHttpMessageNotReadable(
-            HttpMessageNotReadableException ex, WebRequest request) {
+            final HttpMessageNotReadableException ex, final WebRequest request) {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "Malformed JSON request", "Request body is missing or malformed", request);
     }
 
     // 5. Handle 400 - Type Mismatch
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<Object> handleTypeMismatch(
-            MethodArgumentTypeMismatchException ex, WebRequest request) {
-        String message = String.format("The parameter '%s' of value '%s' could not be converted to type '%s'",
+            final MethodArgumentTypeMismatchException ex, final WebRequest request) {
+        final String message = String.format("The parameter '%s' of value '%s' could not be converted to type '%s'",
                 ex.getName(), ex.getValue(), ex.getRequiredType() != null ? ex.getRequiredType().getSimpleName() : "Unknown");
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "Argument Type Mismatch", message, request);
     }
@@ -72,26 +72,26 @@ public class GlobalExceptionHandler {
     // 6. Handle 405 - Method Not Allowed
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<Object> handleMethodNotSupported(
-            HttpRequestMethodNotSupportedException ex, WebRequest request) {
+            final HttpRequestMethodNotSupportedException ex, final WebRequest request) {
         return buildErrorResponse(HttpStatus.METHOD_NOT_ALLOWED, "Method Not Allowed", ex.getMessage(), request);
     }
 
     // 7. Handle 409 - Data Integrity Violation
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Object> handleDataIntegrityViolation(
-            DataIntegrityViolationException ex, WebRequest request) {
+            final DataIntegrityViolationException ex, final WebRequest request) {
         return buildErrorResponse(HttpStatus.CONFLICT, "Database Conflict", "Operation violates database constraints.", request);
     }
 
     // 8. Handle 500 - General Fallback
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleGlobalException(
-            Exception ex, WebRequest request) {
+            final Exception ex, final WebRequest request) {
         return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Internal Server Error", ex.getMessage(), request);
     }
 
-    private ResponseEntity<Object> buildErrorResponse(HttpStatus status, String error, String message, WebRequest request) {
-        Map<String, Object> body = new LinkedHashMap<>();
+    private ResponseEntity<Object> buildErrorResponse(final HttpStatus status, final String error, final String message, final WebRequest request) {
+        final Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", LocalDateTime.now());
         body.put("status", status.value());
         body.put("error", error);

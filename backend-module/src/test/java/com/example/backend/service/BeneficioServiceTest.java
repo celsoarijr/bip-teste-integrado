@@ -13,7 +13,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 @Import(TestDatabaseConfig.class) // Forces the use of H2
@@ -27,10 +31,10 @@ public class BeneficioServiceTest {
     @DisplayName("Should create a new Beneficio successfully")
     void testSave() {
         // 1. Prepare Data
-        BeneficioDTO newBeneficio = new BeneficioDTO(null, "Gym Pass", "Access", new BigDecimal("100.00"), true);
+        final BeneficioDTO newBeneficio = new BeneficioDTO(null, "Gym Pass", "Access", new BigDecimal("100.00"), true);
 
         // 2. Execute
-        BeneficioDTO saved = service.save(newBeneficio);
+        final BeneficioDTO saved = service.save(newBeneficio);
 
         // 3. Verify
         assertNotNull(saved.getId());
@@ -43,10 +47,10 @@ public class BeneficioServiceTest {
     @DisplayName("Should find Beneficio by ID")
     void testFindById() {
         // 1. Create Record
-        BeneficioDTO saved = service.save(new BeneficioDTO(null, "Find Me", "Desc", BigDecimal.TEN, true));
+        final BeneficioDTO saved = service.save(new BeneficioDTO(null, "Find Me", "Desc", BigDecimal.TEN, true));
 
         // 2. Execute
-        BeneficioDTO found = service.findById(saved.getId());
+        final BeneficioDTO found = service.findById(saved.getId());
 
         // 3. Verify
         assertNotNull(found);
@@ -69,25 +73,25 @@ public class BeneficioServiceTest {
         service.save(new BeneficioDTO(null, "Gamma", "Desc A", new BigDecimal("30.00"), true));
 
         // 2. Test No Filters
-        List<BeneficioDTO> all = service.findAll(null, null, null, null);
+        final List<BeneficioDTO> all = service.findAll(null, null, null, null);
         assertEquals(3, all.size());
 
         // 3. Test Filter by Name
-        List<BeneficioDTO> byName = service.findAll("Alpha", null, null, null);
+        final List<BeneficioDTO> byName = service.findAll("Alpha", null, null, null);
         assertEquals(1, byName.size());
         assertEquals("Alpha", byName.get(0).getNome());
 
         // 4. Test Filter by Description
-        List<BeneficioDTO> byDesc = service.findAll(null, "Desc A", null, null);
+        final List<BeneficioDTO> byDesc = service.findAll(null, "Desc A", null, null);
         assertEquals(2, byDesc.size()); // Alpha and Gamma
 
         // 5. Test Filter by Value
-        List<BeneficioDTO> byValor = service.findAll(null, null, new BigDecimal("20.00"), null);
+        final List<BeneficioDTO> byValor = service.findAll(null, null, new BigDecimal("20.00"), null);
         assertEquals(1, byValor.size());
         assertEquals("Beta", byValor.get(0).getNome());
 
         // 6. Test Filter by Active
-        List<BeneficioDTO> byActive = service.findAll(null, null, null, true);
+        final List<BeneficioDTO> byActive = service.findAll(null, null, null, true);
         assertEquals(2, byActive.size()); // Alpha and Gamma
     }
 
@@ -95,13 +99,13 @@ public class BeneficioServiceTest {
     @DisplayName("Should update an existing Beneficio")
     void testUpdate() {
         // 1. Create Record
-        BeneficioDTO saved = service.save(new BeneficioDTO(null, "Old Name", "Old Desc", BigDecimal.ONE, true));
+        final BeneficioDTO saved = service.save(new BeneficioDTO(null, "Old Name", "Old Desc", BigDecimal.ONE, true));
 
         // 2. Prepare Update
-        BeneficioDTO updateDTO = new BeneficioDTO(null, "New Name", "New Desc", BigDecimal.TEN, false);
+        final BeneficioDTO updateDTO = new BeneficioDTO(null, "New Name", "New Desc", BigDecimal.TEN, false);
 
         // 3. Execute
-        BeneficioDTO updated = service.update(saved.getId(), updateDTO);
+        final BeneficioDTO updated = service.update(saved.getId(), updateDTO);
 
         // 4. Verify
         assertEquals(saved.getId(), updated.getId());
@@ -111,14 +115,14 @@ public class BeneficioServiceTest {
         assertFalse(updated.getAtivo());
 
         // Verify persistence
-        BeneficioDTO found = service.findById(saved.getId());
+        final BeneficioDTO found = service.findById(saved.getId());
         assertEquals("New Name", found.getNome());
     }
 
     @Test
     @DisplayName("Should throw ResourceNotFoundException when updating non-existent ID")
     void testUpdateNotFound() {
-        BeneficioDTO updateDTO = new BeneficioDTO(null, "Name", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO updateDTO = new BeneficioDTO(null, "Name", "Desc", BigDecimal.TEN, true);
         assertThrows(ResourceNotFoundException.class, () -> service.update(999L, updateDTO));
     }
 
@@ -126,7 +130,7 @@ public class BeneficioServiceTest {
     @DisplayName("Should delete an existing Beneficio")
     void testDelete() {
         // 1. Create Record
-        BeneficioDTO saved = service.save(new BeneficioDTO(null, "To Delete", "Desc", BigDecimal.TEN, true));
+        final BeneficioDTO saved = service.save(new BeneficioDTO(null, "To Delete", "Desc", BigDecimal.TEN, true));
 
         // 2. Execute
         service.delete(saved.getId());
@@ -149,7 +153,7 @@ public class BeneficioServiceTest {
         service.save(new BeneficioDTO(null, "Ignored", "Description", BigDecimal.TEN, true));
 
         // 2. Execute
-        List<BeneficioDTO> result = service.searchNative("NativeTarget");
+        final List<BeneficioDTO> result = service.searchNative("NativeTarget");
 
         // 3. Verify
         assertEquals(1, result.size());

@@ -19,7 +19,7 @@ public class TransferenciaResource {
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Response transferir(TransferenciaRequest request) {
+    public Response transferir(final TransferenciaRequest request) {
         try {
             // Call the EJB
             ejbService.transfer(
@@ -29,7 +29,7 @@ public class TransferenciaResource {
             );
 
             return Response.ok("{\"message\": \"Transferência realizada com sucesso via EJB\"}").build();
-        } catch (Exception e) {
+        } catch (final Exception e) {
             e.printStackTrace();
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
                     .entity("{\"message\": \"Erro na transação: " + e.getMessage() + "\"}")

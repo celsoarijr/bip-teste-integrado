@@ -13,12 +13,20 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.List;
 
-import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(BeneficioController.class)
 class BeneficioControllerTest {
@@ -36,11 +44,11 @@ class BeneficioControllerTest {
     @DisplayName("GET /api/v1/beneficios - Should return list (No filters)")
     void testFindAllNoFilters() throws Exception {
         // 1. Mock Service Response
-        BeneficioDTO dto = new BeneficioDTO(1L, "Test", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO dto = new BeneficioDTO(1L, "Test", "Desc", BigDecimal.TEN, true);
 
         // Controller calls service.findAll(null, null, null, null) when params are missing
         when(service.findAll(isNull(), isNull(), isNull(), isNull()))
-                .thenReturn(Arrays.asList(dto));
+                .thenReturn(List.of(dto));
 
         // 2. Perform Request & Verify
         mockMvc.perform(get("/api/v1/beneficios"))
@@ -54,11 +62,11 @@ class BeneficioControllerTest {
     @DisplayName("GET /api/v1/beneficios - Should return list (With filters)")
     void testFindAllWithFilters() throws Exception {
         // 1. Mock Service Response
-        BeneficioDTO dto = new BeneficioDTO(1L, "Test", "Desc", new BigDecimal("10"), true);
+        final BeneficioDTO dto = new BeneficioDTO(1L, "Test", "Desc", new BigDecimal("10"), true);
 
         // Controller passes parameters to service
         when(service.findAll(eq("Test"), eq("Desc"), eq(new BigDecimal("10")), eq(true)))
-                .thenReturn(Arrays.asList(dto));
+                .thenReturn(List.of(dto));
 
         // 2. Perform Request & Verify
         mockMvc.perform(get("/api/v1/beneficios")
@@ -74,7 +82,7 @@ class BeneficioControllerTest {
     @DisplayName("GET /api/v1/beneficios/{id} - Should return benefit")
     void testFindById() throws Exception {
         // 1. Mock Service Response
-        BeneficioDTO dto = new BeneficioDTO(1L, "Test", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO dto = new BeneficioDTO(1L, "Test", "Desc", BigDecimal.TEN, true);
         when(service.findById(1L)).thenReturn(dto);
 
         // 2. Perform Request & Verify
@@ -88,8 +96,8 @@ class BeneficioControllerTest {
     @DisplayName("POST /api/v1/beneficios - Should create benefit")
     void testCreate() throws Exception {
         // 1. Prepare Data
-        BeneficioDTO input = new BeneficioDTO(null, "New", "Desc", BigDecimal.TEN, true);
-        BeneficioDTO output = new BeneficioDTO(1L, "New", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO input = new BeneficioDTO(null, "New", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO output = new BeneficioDTO(1L, "New", "Desc", BigDecimal.TEN, true);
 
         when(service.save(any(BeneficioDTO.class))).thenReturn(output);
 
@@ -106,8 +114,8 @@ class BeneficioControllerTest {
     @DisplayName("PUT /api/v1/beneficios/{id} - Should update benefit")
     void testUpdate() throws Exception {
         // 1. Prepare Data
-        BeneficioDTO input = new BeneficioDTO(null, "Updated", "Desc", BigDecimal.TEN, true);
-        BeneficioDTO output = new BeneficioDTO(1L, "Updated", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO input = new BeneficioDTO(null, "Updated", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO output = new BeneficioDTO(1L, "Updated", "Desc", BigDecimal.TEN, true);
 
         when(service.update(eq(1L), any(BeneficioDTO.class))).thenReturn(output);
 
@@ -135,11 +143,11 @@ class BeneficioControllerTest {
     @DisplayName("GET /api/v1/beneficios/search/native - Should search using fallback logic")
     void testSearchNative() throws Exception {
         // 1. Mock Service Response
-        BeneficioDTO dto = new BeneficioDTO(1L, "Native", "Desc", BigDecimal.TEN, true);
+        final BeneficioDTO dto = new BeneficioDTO(1L, "Native", "Desc", BigDecimal.TEN, true);
 
         // The controller implementation currently falls back to findAll(term, null, null, null)
         when(service.findAll(eq("Native"), isNull(), isNull(), isNull()))
-                .thenReturn(Arrays.asList(dto));
+                .thenReturn(List.of(dto));
 
         // 2. Perform Request & Verify
         mockMvc.perform(get("/api/v1/beneficios/search/native")

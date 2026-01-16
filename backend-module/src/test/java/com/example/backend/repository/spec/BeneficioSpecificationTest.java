@@ -32,8 +32,8 @@ class BeneficioSpecificationTest {
     @DisplayName("Should filter by Name (Case Insensitive)")
     void testFilterByNome() {
         // Test partial match and case insensitivity
-        Specification<Beneficio> spec = BeneficioSpecification.filter("alp", null, null, null);
-        List<Beneficio> results = repository.findAll(spec);
+        final Specification<Beneficio> spec = BeneficioSpecification.filter("alp", null, null, null);
+        final List<Beneficio> results = repository.findAll(spec);
 
         assertEquals(1, results.size());
         assertEquals("Alpha", results.get(0).getNome());
@@ -42,8 +42,8 @@ class BeneficioSpecificationTest {
     @Test
     @DisplayName("Should filter by Description")
     void testFilterByDescricao() {
-        Specification<Beneficio> spec = BeneficioSpecification.filter(null, "one", null, null);
-        List<Beneficio> results = repository.findAll(spec);
+        final Specification<Beneficio> spec = BeneficioSpecification.filter(null, "one", null, null);
+        final List<Beneficio> results = repository.findAll(spec);
 
         assertEquals(2, results.size()); // Alpha and Gamma
     }
@@ -51,8 +51,8 @@ class BeneficioSpecificationTest {
     @Test
     @DisplayName("Should filter by Valor")
     void testFilterByValor() {
-        Specification<Beneficio> spec = BeneficioSpecification.filter(null, null, new BigDecimal("20.00"), null);
-        List<Beneficio> results = repository.findAll(spec);
+        final Specification<Beneficio> spec = BeneficioSpecification.filter(null, null, new BigDecimal("20.00"), null);
+        final List<Beneficio> results = repository.findAll(spec);
 
         assertEquals(1, results.size());
         assertEquals("Beta", results.get(0).getNome());
@@ -61,8 +61,8 @@ class BeneficioSpecificationTest {
     @Test
     @DisplayName("Should filter by Ativo status")
     void testFilterByAtivo() {
-        Specification<Beneficio> spec = BeneficioSpecification.filter(null, null, null, true);
-        List<Beneficio> results = repository.findAll(spec);
+        final Specification<Beneficio> spec = BeneficioSpecification.filter(null, null, null, true);
+        final List<Beneficio> results = repository.findAll(spec);
 
         assertEquals(2, results.size()); // Alpha and Gamma
     }
@@ -71,8 +71,8 @@ class BeneficioSpecificationTest {
     @DisplayName("Should combine all filters (AND logic)")
     void testCombinedFilters() {
         // Should match only Alpha
-        Specification<Beneficio> spec = BeneficioSpecification.filter("Alpha", "One", new BigDecimal("10.00"), true);
-        List<Beneficio> results = repository.findAll(spec);
+        final Specification<Beneficio> spec = BeneficioSpecification.filter("Alpha", "One", new BigDecimal("10.00"), true);
+        final List<Beneficio> results = repository.findAll(spec);
 
         assertEquals(1, results.size());
         assertEquals("Alpha", results.get(0).getNome());
@@ -81,8 +81,8 @@ class BeneficioSpecificationTest {
     @Test
     @DisplayName("Should return all records when filters are null")
     void testNoFilters() {
-        Specification<Beneficio> spec = BeneficioSpecification.filter(null, null, null, null);
-        List<Beneficio> results = repository.findAll(spec);
+        final Specification<Beneficio> spec = BeneficioSpecification.filter(null, null, null, null);
+        final List<Beneficio> results = repository.findAll(spec);
 
         assertEquals(3, results.size());
     }
@@ -91,8 +91,8 @@ class BeneficioSpecificationTest {
     @DisplayName("Should ignore empty strings in text filters")
     void testEmptyStringFilters() {
         // Empty strings should be treated as null (ignored)
-        Specification<Beneficio> spec = BeneficioSpecification.filter("", "", null, null);
-        List<Beneficio> results = repository.findAll(spec);
+        final Specification<Beneficio> spec = BeneficioSpecification.filter("", "", null, null);
+        final List<Beneficio> results = repository.findAll(spec);
 
         assertEquals(3, results.size());
     }

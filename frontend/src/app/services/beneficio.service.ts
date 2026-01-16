@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http'; // Import HttpParams
-import { Observable } from 'rxjs';
+import {Injectable} from '@angular/core';
+import {HttpClient, HttpParams} from '@angular/common/http'; // Import HttpParams
+import {Observable} from 'rxjs';
 import {Beneficio} from '../model/beneficio.mode';
 
 @Injectable({
@@ -9,10 +9,16 @@ import {Beneficio} from '../model/beneficio.mode';
 export class BeneficioService {
   private apiUrl = '/api/v1/beneficios';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+  }
 
   // Updated to accept optional filters
-  findAll(filters?: { nome?: string; descricao?: string; valor?: number; ativo?: boolean | null }): Observable<Beneficio[]> {
+  findAll(filters?: {
+    nome?: string;
+    descricao?: string;
+    valor?: number;
+    ativo?: boolean | null
+  }): Observable<Beneficio[]> {
     let params = new HttpParams();
 
     if (filters) {
@@ -25,7 +31,7 @@ export class BeneficioService {
       }
     }
 
-    return this.http.get<Beneficio[]>(this.apiUrl, { params });
+    return this.http.get<Beneficio[]>(this.apiUrl, {params});
   }
 
   create(beneficio: Beneficio): Observable<Beneficio> {

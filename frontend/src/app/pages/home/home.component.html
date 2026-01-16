@@ -22,9 +22,9 @@
 
         <!-- Hybrid Strategy -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">dns</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>dns</mat-icon>
           <div matListItemTitle>Estratégia Híbrida: Jakarta EE & Spring Boot</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             A coexistência do <strong>WildFly (EJB)</strong> com <strong>Spring Boot</strong> simula um cenário real de
             modernização de legado.
             Mantivemos o <em>Core Bancário</em> no EJB para garantir transacionalidade robusta (JTA/ACID), enquanto
@@ -37,9 +37,9 @@
 
         <!-- Concurrency -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">lock_clock</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>lock_clock</mat-icon>
           <div matListItemTitle>Consistência e Concorrência (Optimistic Locking)</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             Para mitigar <em>Race Conditions</em> críticas em sistemas financeiros distribuídos, implementei o padrão de
             <strong>Optimistic Locking</strong> (via <code>&#64;Version</code>).
             Essa abordagem garante a integridade dos dados sem o custo de performance de bloqueios pessimistas no banco
@@ -50,9 +50,9 @@
 
         <!-- Infrastructure -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">layers</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>layers</mat-icon>
           <div matListItemTitle>Orquestração e API Gateway (Docker & Nginx)</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             A infraestrutura utiliza <strong>Docker Compose</strong> para isolamento total de dependências e
             "Infrastructure as Code".
             O <strong>Nginx</strong> atua como um <em>Reverse Proxy</em> estratégico, unificando o roteamento das
@@ -64,9 +64,9 @@
 
         <!-- Frontend -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">web</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>web</mat-icon>
           <div matListItemTitle>Frontend Enterprise (Angular + Material)</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             A escolha do <strong>Angular</strong> com <strong>TypeScript</strong> prioriza a manutenibilidade, tipagem
             estrita e injeção de dependência no cliente.
             A interface utiliza <strong>Angular Material</strong> para garantir acessibilidade e consistência visual,
@@ -93,9 +93,9 @@
 
         <!-- 1. Arquitetura -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>check_circle</mat-icon>
           <div matListItemTitle>1. Arquitetura em Camadas (20%) - CONCLUÍDO</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             <strong>Evidência:</strong> O <code>docker-compose.yml</code> orquestra corretamente DB, EJB, Backend e
             Frontend.
             <br>
@@ -107,9 +107,9 @@
 
         <!-- 2. EJB -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>check_circle</mat-icon>
           <div matListItemTitle>2. Correção EJB (20%) - CONCLUÍDO</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             <strong>Correção:</strong> Verificação de saldo, validações de negócio e Rollback implementados.
             <br>
             <strong>Concorrência:</strong> Optimistic Locking ativado via campo <code>&#64;Version</code> na entidade
@@ -120,9 +120,9 @@
 
         <!-- 3. CRUD -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>check_circle</mat-icon>
           <div matListItemTitle>3. CRUD + Transferência (15%) - CONCLUÍDO</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             Telas construídas com Angular Material. Integração via Proxy e Nginx funcionando perfeitamente.
           </div>
         </mat-list-item>
@@ -130,9 +130,9 @@
 
         <!-- 4. Qualidade -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>check_circle</mat-icon>
           <div matListItemTitle>4. Qualidade de Código (10%) - CONCLUÍDO</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             Código Java limpo, uso de DTOs, Injeção de Dependência e Frontend modular com SCSS e tipagem estrita.
           </div>
         </mat-list-item>
@@ -140,9 +140,9 @@
 
         <!-- 5. Testes -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>check_circle</mat-icon>
           <div matListItemTitle>5. Testes (15%) - CONCLUÍDO</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             Ambiente de testes configurado (JUnit 5, Mockito, H2).
             <br>
             <strong>Cobertura:</strong> Testes para sucesso, saldo insuficiente, valores inválidos e mesma conta
@@ -153,9 +153,9 @@
 
         <!-- 6. Documentação -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>check_circle</mat-icon>
           <div matListItemTitle>6. Documentação (10%) - CONCLUÍDO</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             Swagger/OpenAPI configurado no Backend e EJB. README com instruções claras.
           </div>
         </mat-list-item>
@@ -163,9 +163,9 @@
 
         <!-- 7. Frontend -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">check_circle</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>check_circle</mat-icon>
           <div matListItemTitle>7. Frontend (10%) - CONCLUÍDO</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             UI/UX excelente com Angular Material, filtros avançados, feedback visual e design responsivo.
           </div>
         </mat-list-item>
@@ -205,9 +205,9 @@
 
         <!-- Tech Stack -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">code</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>code</mat-icon>
           <div matListItemTitle>Stack Tecnológico & Habilidades</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             <strong>Backend:</strong> Java (EE/SE), Node.js, Spring Boot, WebFlux, Hibernate, JUnit, Mockito.
             <br>
             <strong>Frontend:</strong> Angular, Vue.js, TypeScript, Ionic, Material Design.
@@ -221,9 +221,9 @@
 
         <!-- Certifications -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">verified</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>verified</mat-icon>
           <div matListItemTitle>Certificações e Credenciais Técnicas</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             <ul style="margin: 0; padding-left: 20px; margin-top: 4px;">
               <li><strong>AWS Certified Cloud Quest Practitioner</strong> – Amazon Web Services</li>
               <li><strong>SCEA</strong> – Sun Certified Enterprise Architect for JEE (Arquitetura e Design)</li>
@@ -239,9 +239,9 @@
 
         <!-- Education -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">school</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>school</mat-icon>
           <div matListItemTitle>Formação Acadêmica</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             <strong>Pós-Graduações e MBAs:</strong>
             <ul style="margin: 0; padding-left: 20px; margin-top: 4px;">
               <li><strong>Cloud Computing (Em andamento)</strong></li>
@@ -265,11 +265,12 @@
 
         <!-- Links -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="success-icon">link</mat-icon>
+          <mat-icon class="success-icon" matListItemIcon>link</mat-icon>
           <div matListItemTitle>Contato</div>
-          <div matListItemLine class="wrap-text">
-            <a href="https://linkedin.com/in/celsojunior" target="_blank"
-               style="text-decoration: none; color: #0077b5; font-weight: bold; margin-right: 16px;">
+          <div class="wrap-text" matListItemLine>
+            <a href="https://linkedin.com/in/celsojunior"
+               style="text-decoration: none; color: #0077b5; font-weight: bold; margin-right: 16px;"
+               target="_blank">
               LinkedIn
             </a>
             <a href="mailto:celso_ari2003@yahoo.com.br"
@@ -277,8 +278,9 @@
               Email
             </a>
             <!-- WhatsApp Link -->
-            <a href="https://wa.me/5511911951297" target="_blank"
-               style="text-decoration: none; color: #25D366; font-weight: bold; margin-right: 16px;">
+            <a href="https://wa.me/5511911951297"
+               style="text-decoration: none; color: #25D366; font-weight: bold; margin-right: 16px;"
+               target="_blank">
               WhatsApp
             </a>
             <a href="tel:+5511911951297"
@@ -306,10 +308,11 @@
       <mat-list>
         <!-- Build & Run -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">play_circle</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>play_circle</mat-icon>
           <div matListItemTitle>1. Build e Execução (Docker)</div>
-          <div matListItemLine class="wrap-text">
-            Para subir todo o ambiente (Banco, EJB/WildFly, Backend/Spring e Frontend/Nginx), execute na raiz do projeto:
+          <div class="wrap-text" matListItemLine>
+            Para subir todo o ambiente (Banco, EJB/WildFly, Backend/Spring e Frontend/Nginx), execute na raiz do
+            projeto:
             <br>
             <code style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block; margin-top: 4px;">
               docker-compose up -d --build
@@ -320,10 +323,11 @@
 
         <!-- Tests EJB -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">bug_report</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>bug_report</mat-icon>
           <div matListItemTitle>2. Executar Testes Unitários (EJB)</div>
-          <div matListItemLine class="wrap-text">
-            Para validar as regras de negócio e correções no módulo EJB, navegue até a pasta <code>ejb-module</code> e execute:
+          <div class="wrap-text" matListItemLine>
+            Para validar as regras de negócio e correções no módulo EJB, navegue até a pasta <code>ejb-module</code> e
+            execute:
             <br>
             <code style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block; margin-top: 4px;">
               ./gradlew clean test
@@ -334,9 +338,9 @@
 
         <!-- Tests Backend (NEW) -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">bug_report</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>bug_report</mat-icon>
           <div matListItemTitle>3. Executar Testes Unitários (Backend)</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             Para validar a API Spring Boot e serviços, navegue até a pasta <code>backend-module</code> e execute:
             <br>
             <code style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block; margin-top: 4px;">
@@ -348,12 +352,15 @@
 
         <!-- Access -->
         <mat-list-item>
-          <mat-icon matListItemIcon class="info-icon">open_in_browser</mat-icon>
+          <mat-icon class="info-icon" matListItemIcon>open_in_browser</mat-icon>
           <div matListItemTitle>4. Acesso e Documentação</div>
-          <div matListItemLine class="wrap-text">
+          <div class="wrap-text" matListItemLine>
             <ul>
-              <li><strong>Aplicação Frontend:</strong> <a href="http://localhost:4200" target="_blank">http://localhost:4200</a></li>
-              <li><strong>Documentação OpenAPI (Swagger):</strong> <a href="http://localhost:8081/swagger-ui/index.html" target="_blank">http://localhost:8081/swagger-ui/index.html</a></li>
+              <li><strong>Aplicação Frontend:</strong> <a href="http://localhost:4200" target="_blank">http://localhost:4200</a>
+              </li>
+              <li><strong>Documentação OpenAPI (Swagger):</strong> <a href="http://localhost:8081/swagger-ui/index.html"
+                                                                      target="_blank">http://localhost:8081/swagger-ui/index.html</a>
+              </li>
             </ul>
           </div>
         </mat-list-item>

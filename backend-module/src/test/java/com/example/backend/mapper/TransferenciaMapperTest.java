@@ -14,7 +14,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -30,21 +32,21 @@ class TransferenciaMapperTest {
     @DisplayName("Should map Entity to DTO correctly")
     void testToDTO() {
         // 1. Prepare Data
-        Beneficio origemEntity = new Beneficio();
+        final Beneficio origemEntity = new Beneficio();
         origemEntity.setId(1L);
-        Beneficio destinoEntity = new Beneficio();
+        final Beneficio destinoEntity = new Beneficio();
         destinoEntity.setId(2L);
 
-        Transferencia entity = new Transferencia();
+        final Transferencia entity = new Transferencia();
         entity.setId(100L);
         entity.setValor(new BigDecimal("50.00"));
         entity.setDataHora(LocalDateTime.now());
         entity.setOrigem(origemEntity);
         entity.setDestino(destinoEntity);
 
-        BeneficioDTO origemDTO = new BeneficioDTO();
+        final BeneficioDTO origemDTO = new BeneficioDTO();
         origemDTO.setId(1L);
-        BeneficioDTO destinoDTO = new BeneficioDTO();
+        final BeneficioDTO destinoDTO = new BeneficioDTO();
         destinoDTO.setId(2L);
 
         // 2. Mock Dependencies
@@ -52,7 +54,7 @@ class TransferenciaMapperTest {
         when(beneficioMapper.toDTO(destinoEntity)).thenReturn(destinoDTO);
 
         // 3. Execute
-        TransferenciaDTO result = mapper.toDTO(entity);
+        final TransferenciaDTO result = mapper.toDTO(entity);
 
         // 4. Verify
         assertNotNull(result);
@@ -73,21 +75,21 @@ class TransferenciaMapperTest {
     @DisplayName("Should map DTO to Entity correctly")
     void testToEntity() {
         // 1. Prepare Data
-        BeneficioDTO origemDTO = new BeneficioDTO();
+        final BeneficioDTO origemDTO = new BeneficioDTO();
         origemDTO.setId(1L);
-        BeneficioDTO destinoDTO = new BeneficioDTO();
+        final BeneficioDTO destinoDTO = new BeneficioDTO();
         destinoDTO.setId(2L);
 
-        TransferenciaDTO dto = new TransferenciaDTO();
+        final TransferenciaDTO dto = new TransferenciaDTO();
         dto.setId(100L);
         dto.setValor(new BigDecimal("50.00"));
         dto.setDataHora(LocalDateTime.now());
         dto.setOrigem(origemDTO);
         dto.setDestino(destinoDTO);
 
-        Beneficio origemEntity = new Beneficio();
+        final Beneficio origemEntity = new Beneficio();
         origemEntity.setId(1L);
-        Beneficio destinoEntity = new Beneficio();
+        final Beneficio destinoEntity = new Beneficio();
         destinoEntity.setId(2L);
 
         // 2. Mock Dependencies
@@ -95,7 +97,7 @@ class TransferenciaMapperTest {
         when(beneficioMapper.toEntity(destinoDTO)).thenReturn(destinoEntity);
 
         // 3. Execute
-        Transferencia result = mapper.toEntity(dto);
+        final Transferencia result = mapper.toEntity(dto);
 
         // 4. Verify
         assertNotNull(result);

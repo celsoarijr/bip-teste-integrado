@@ -16,7 +16,7 @@ services:
       - ./db:/docker-entrypoint-initdb.d
     # Healthcheck ensures dependent services wait for Postgres to be ready
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d appdb"]
+      test: [ "CMD-SHELL", "pg_isready -U user -d appdb" ]
       interval: 5s
       timeout: 5s
       retries: 5

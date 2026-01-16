@@ -11,14 +11,20 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collections;
 import java.util.Map;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -138,12 +144,12 @@ class GlobalExceptionHandlerTest {
         }
 
         @GetMapping("/type-mismatch/{id}")
-        public void typeMismatch(@PathVariable Long id) {
+        public void typeMismatch(@PathVariable final Long id) {
             // Spring will throw MethodArgumentTypeMismatchException before entering here if ID is not Long
         }
 
         @PostMapping("/body")
-        public void body(@RequestBody Map<String, String> body) {
+        public void body(@RequestBody final Map<String, String> body) {
             // Changed from String to Map<String, String>
             // This forces Jackson to attempt parsing the JSON.
             // If JSON is malformed, Jackson throws HttpMessageNotReadableException.
@@ -152,12 +158,12 @@ class GlobalExceptionHandlerTest {
         @GetMapping("/validation-error")
         public void throwValidationError() throws NoSuchMethodException, MethodArgumentNotValidException {
             // Manually constructing the exception to simulate a validation failure
-            BindingResult bindingResult = mock(BindingResult.class);
-            FieldError fieldError = new FieldError("object", "field", "must not be null");
+            final BindingResult bindingResult = mock(BindingResult.class);
+            final FieldError fieldError = new FieldError("object", "field", "must not be null");
             when(bindingResult.getFieldErrors()).thenReturn(Collections.singletonList(fieldError));
 
             // Mocking MethodParameter
-            MethodParameter methodParameter = new MethodParameter(this.getClass().getMethod("throwValidationError"), -1);
+            final MethodParameter methodParameter = new MethodParameter(this.getClass().getMethod("throwValidationError"), -1);
             throw new MethodArgumentNotValidException(methodParameter, bindingResult);
         }
     }

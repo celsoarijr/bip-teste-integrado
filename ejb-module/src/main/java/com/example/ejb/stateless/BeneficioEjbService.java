@@ -5,6 +5,7 @@ import com.example.ejb.entity.Transferencia;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -14,7 +15,7 @@ public class BeneficioEjbService {
     @PersistenceContext
     private EntityManager em;
 
-    public void transfer(Long origemId, Long destinoId, BigDecimal valor) {
+    public void transfer(final Long origemId, final Long destinoId, final BigDecimal valor) {
         // 1. Validate inputs
         if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Valor da transferência deve ser positivo.");
@@ -25,8 +26,8 @@ public class BeneficioEjbService {
         }
 
         // 2. Load Entities (JPA managed)
-        Beneficio origem = em.find(Beneficio.class, origemId);
-        Beneficio destino = em.find(Beneficio.class, destinoId);
+        final Beneficio origem = em.find(Beneficio.class, origemId);
+        final Beneficio destino = em.find(Beneficio.class, destinoId);
 
         if (origem == null || destino == null) {
             throw new IllegalArgumentException("Benefício de origem ou destino não encontrado.");
@@ -46,7 +47,7 @@ public class BeneficioEjbService {
         em.merge(destino);
 
         // 5. Record Transfer History
-        Transferencia transferencia = new Transferencia(
+        final Transferencia transferencia = new Transferencia(
                 LocalDateTime.now(),
                 valor,
                 origem,

@@ -38,7 +38,7 @@ public class TransferenciaServiceImpl implements TransferenciaService {
 
     @Override
     @Transactional
-    public TransferenciaDTO realizarTransferencia(Long origemId, Long destinoId, BigDecimal valor) {
+    public TransferenciaDTO realizarTransferencia(final Long origemId, final Long destinoId, final BigDecimal valor) {
         // 1. Validate Inputs
         if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Valor da transferência deve ser positivo.");
@@ -48,10 +48,10 @@ public class TransferenciaServiceImpl implements TransferenciaService {
         }
 
         // 2. Fetch Accounts
-        Beneficio origem = beneficioRepository.findById(origemId)
+        final Beneficio origem = beneficioRepository.findById(origemId)
                 .orElseThrow(() -> new ResourceNotFoundException("Conta origem não encontrada ID: " + origemId));
 
-        Beneficio destino = beneficioRepository.findById(destinoId)
+        final Beneficio destino = beneficioRepository.findById(destinoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Conta destino não encontrada ID: " + destinoId));
 
         // 3. Validate Balance
@@ -67,13 +67,13 @@ public class TransferenciaServiceImpl implements TransferenciaService {
         beneficioRepository.save(destino);
 
         // 5. Create History Record (Event)
-        Transferencia transferencia = new Transferencia();
+        final Transferencia transferencia = new Transferencia();
         transferencia.setOrigem(origem);
         transferencia.setDestino(destino);
         transferencia.setValor(valor);
         transferencia.setDataHora(LocalDateTime.now());
 
-        Transferencia savedTransferencia = transferenciaRepository.save(transferencia);
+        final Transferencia savedTransferencia = transferenciaRepository.save(transferencia);
 
         // 6. Return DTO
         return mapper.toDTO(savedTransferencia);

@@ -11,7 +11,8 @@ import org.junit.jupiter.api.Test;
 import java.lang.reflect.Field;
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class BeneficioEjbServiceTest {
 
@@ -29,7 +30,7 @@ class BeneficioEjbServiceTest {
         service = new BeneficioEjbService();
 
         // 3. Inject EntityManager manually (Reflection)
-        Field emField = BeneficioEjbService.class.getDeclaredField("em");
+        final Field emField = BeneficioEjbService.class.getDeclaredField("em");
         emField.setAccessible(true);
         emField.set(service, em);
 
@@ -51,8 +52,8 @@ class BeneficioEjbServiceTest {
     }
 
     // Helper method to create data
-    private Beneficio createBeneficio(String nome, String valor) {
-        Beneficio b = new Beneficio();
+    private Beneficio createBeneficio(final String nome, final String valor) {
+        final Beneficio b = new Beneficio();
         b.setNome(nome);
         b.setValor(new BigDecimal(valor));
         b.setAtivo(true);
@@ -62,8 +63,8 @@ class BeneficioEjbServiceTest {
 
     @Test
     void testTransferenciaSucesso() {
-        Beneficio origem = createBeneficio("Origem", "100.00");
-        Beneficio destino = createBeneficio("Destino", "50.00");
+        final Beneficio origem = createBeneficio("Origem", "100.00");
+        final Beneficio destino = createBeneficio("Destino", "50.00");
         em.flush(); // Generate IDs
 
         service.transfer(origem.getId(), destino.getId(), new BigDecimal("20.00"));
@@ -78,12 +79,12 @@ class BeneficioEjbServiceTest {
 
     @Test
     void testTransferenciaSaldoInsuficiente() {
-        Beneficio origem = createBeneficio("Origem", "50.00");
-        Beneficio destino = createBeneficio("Destino", "50.00");
+        final Beneficio origem = createBeneficio("Origem", "50.00");
+        final Beneficio destino = createBeneficio("Destino", "50.00");
         em.flush();
 
         // Try to transfer more than balance
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+        final Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             service.transfer(origem.getId(), destino.getId(), new BigDecimal("100.00"));
         });
 
@@ -93,7 +94,7 @@ class BeneficioEjbServiceTest {
     @Test
     void testTransferenciaValorInvalido() {
         // Try to transfer zero or negative
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+        final Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             service.transfer(1L, 2L, new BigDecimal("-10.00"));
         });
 
@@ -103,7 +104,7 @@ class BeneficioEjbServiceTest {
     @Test
     void testTransferenciaMesmaConta() {
         // Try to transfer to self
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+        final Exception exception = assertThrows(IllegalArgumentException.class, () -> {
             service.transfer(1L, 1L, new BigDecimal("10.00"));
         });
 

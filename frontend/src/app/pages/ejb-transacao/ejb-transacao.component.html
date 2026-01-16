@@ -6,7 +6,7 @@
       <mat-label>Benefício Origem</mat-label>
       <mat-select [(ngModel)]="selectedOrigem">
         <mat-option *ngFor="let b of beneficios" [value]="b.id">
-          {{b.nome}}
+          {{ b.nome }}
         </mat-option>
       </mat-select>
     </mat-form-field>
@@ -15,21 +15,21 @@
       <mat-label>Benefício Destino</mat-label>
       <mat-select [(ngModel)]="selectedDestino">
         <mat-option *ngFor="let b of beneficios" [value]="b.id">
-          {{b.nome}}
+          {{ b.nome }}
         </mat-option>
       </mat-select>
     </mat-form-field>
 
     <mat-form-field appearance="fill">
       <mat-label>Valor</mat-label>
-      <input matInput type="number" [(ngModel)]="valor" placeholder="0.00">
+      <input [(ngModel)]="valor" matInput placeholder="0.00" type="number">
     </mat-form-field>
 
-    <button mat-raised-button color="accent" (click)="processar()">
+    <button (click)="processar()" color="accent" mat-raised-button>
       Processar no EJB
     </button>
 
-    <p *ngIf="message" class="status-msg" [class.error]="message.startsWith('Erro')">
+    <p *ngIf="message" [class.error]="message.startsWith('Erro')" class="status-msg">
       {{ message }}
     </p>
   </mat-card>

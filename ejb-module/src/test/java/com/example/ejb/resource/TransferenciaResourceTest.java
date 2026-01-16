@@ -11,10 +11,13 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.anyLong;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 class TransferenciaResourceTest {
@@ -28,13 +31,13 @@ class TransferenciaResourceTest {
     @Test
     void testTransferenciaSucesso() {
         // 1. Prepare Data
-        TransferenciaRequest request = new TransferenciaRequest();
+        final TransferenciaRequest request = new TransferenciaRequest();
         request.setOrigemId(1L);
         request.setDestinoId(2L);
         request.setValor(new BigDecimal("100.00"));
 
         // 2. Execute
-        Response response = resource.transferir(request);
+        final Response response = resource.transferir(request);
 
         // 3. Verify
         // Verify the service was called with correct parameters
@@ -48,7 +51,7 @@ class TransferenciaResourceTest {
     @Test
     void testTransferenciaErro() {
         // 1. Prepare Data
-        TransferenciaRequest request = new TransferenciaRequest();
+        final TransferenciaRequest request = new TransferenciaRequest();
         request.setOrigemId(1L);
         request.setDestinoId(2L);
         request.setValor(new BigDecimal("100.00"));
@@ -58,7 +61,7 @@ class TransferenciaResourceTest {
                 .when(ejbService).transfer(anyLong(), anyLong(), any());
 
         // 3. Execute
-        Response response = resource.transferir(request);
+        final Response response = resource.transferir(request);
 
         // 4. Verify
         // Verify HTTP Status 500 (Internal Server Error) as defined in your catch block

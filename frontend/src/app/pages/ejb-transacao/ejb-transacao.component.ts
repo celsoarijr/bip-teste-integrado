@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatSelectModule } from '@angular/material/select';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { FormsModule } from '@angular/forms';
-import { BeneficioService } from '../../services/beneficio.service';
-import { EjbService } from '../../services/ejb.service';
+import {Component, OnInit} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {MatSelectModule} from '@angular/material/select';
+import {MatInputModule} from '@angular/material/input';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
+import {FormsModule} from '@angular/forms';
+import {BeneficioService} from '../../services/beneficio.service';
+import {EjbService} from '../../services/ejb.service';
 import {Beneficio} from '../../model/beneficio.mode';
 
 @Component({
@@ -33,7 +33,8 @@ export class EjbTransacaoComponent implements OnInit {
   constructor(
     private beneficioService: BeneficioService,
     private ejbService: EjbService
-  ) {}
+  ) {
+  }
 
   ngOnInit() {
     this.beneficioService.findAll().subscribe(data => this.beneficios = data);

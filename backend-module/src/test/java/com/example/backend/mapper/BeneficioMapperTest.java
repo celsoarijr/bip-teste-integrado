@@ -7,7 +7,9 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class BeneficioMapperTest {
 
@@ -17,10 +19,10 @@ class BeneficioMapperTest {
     @DisplayName("Should map Entity to DTO correctly")
     void testToDTO() {
         // 1. Prepare Data
-        Beneficio entity = new Beneficio(1L, "Gym Pass", "Access to gym", new BigDecimal("100.00"), true);
+        final Beneficio entity = new Beneficio(1L, "Gym Pass", "Access to gym", new BigDecimal("100.00"), true);
 
         // 2. Execute
-        BeneficioDTO dto = mapper.toDTO(entity);
+        final BeneficioDTO dto = mapper.toDTO(entity);
 
         // 3. Verify
         assertNotNull(dto);
@@ -41,10 +43,10 @@ class BeneficioMapperTest {
     @DisplayName("Should map DTO to Entity correctly")
     void testToEntity() {
         // 1. Prepare Data
-        BeneficioDTO dto = new BeneficioDTO(1L, "Health Plan", "Full coverage", new BigDecimal("500.00"), true);
+        final BeneficioDTO dto = new BeneficioDTO(1L, "Health Plan", "Full coverage", new BigDecimal("500.00"), true);
 
         // 2. Execute
-        Beneficio entity = mapper.toEntity(dto);
+        final Beneficio entity = mapper.toEntity(dto);
 
         // 3. Verify
         assertNotNull(entity);

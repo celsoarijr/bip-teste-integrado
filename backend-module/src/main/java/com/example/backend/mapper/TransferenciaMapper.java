@@ -11,7 +11,7 @@ public class TransferenciaMapper {
     @Autowired
     private BeneficioMapper beneficioMapper;
 
-    public TransferenciaDTO toDTO(Transferencia entity) {
+    public TransferenciaDTO toDTO(final Transferencia entity) {
         if (entity == null) return null;
 
         return new TransferenciaDTO(
@@ -23,10 +23,10 @@ public class TransferenciaMapper {
         );
     }
 
-    public Transferencia toEntity(TransferenciaDTO dto) {
+    public Transferencia toEntity(final TransferenciaDTO dto) {
         if (dto == null) return null;
 
-        Transferencia entity = new Transferencia();
+        final Transferencia entity = new Transferencia();
         entity.setId(dto.getId());
         entity.setDataHora(dto.getDataHora());
         entity.setValor(dto.getValor());

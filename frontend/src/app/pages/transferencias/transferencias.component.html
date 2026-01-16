@@ -15,21 +15,21 @@
         <!-- Filter 1: ID -->
         <mat-form-field appearance="outline" class="filter-item">
           <mat-label>ID da Transação</mat-label>
-          <input matInput type="number" placeholder="Ex: 123" [(ngModel)]="filterId">
+          <input [(ngModel)]="filterId" matInput placeholder="Ex: 123" type="number">
           <mat-icon matSuffix>numbers</mat-icon>
         </mat-form-field>
 
         <!-- Filter 2: Origem -->
         <mat-form-field appearance="outline" class="filter-item">
           <mat-label>Origem (Nome)</mat-label>
-          <input matInput placeholder="Ex: João" [(ngModel)]="filterOrigem">
+          <input [(ngModel)]="filterOrigem" matInput placeholder="Ex: João">
           <mat-icon matSuffix>person_remove</mat-icon> <!-- Icon representing sender -->
         </mat-form-field>
 
         <!-- Filter 3: Destino -->
         <mat-form-field appearance="outline" class="filter-item">
           <mat-label>Destino (Nome)</mat-label>
-          <input matInput placeholder="Ex: Maria" [(ngModel)]="filterDestino">
+          <input [(ngModel)]="filterDestino" matInput placeholder="Ex: Maria">
           <mat-icon matSuffix>person_add</mat-icon> <!-- Icon representing receiver -->
         </mat-form-field>
 
@@ -37,53 +37,55 @@
     </mat-card-content>
 
     <mat-card-actions align="end">
-      <button mat-button color="warn" (click)="clearFilters()">
-        <mat-icon>clear</mat-icon> Limpar
+      <button (click)="clearFilters()" color="warn" mat-button>
+        <mat-icon>clear</mat-icon>
+        Limpar
       </button>
-      <button mat-raised-button color="primary" (click)="loadTransferencias()">
-        <mat-icon>search</mat-icon> Pesquisar
+      <button (click)="loadTransferencias()" color="primary" mat-raised-button>
+        <mat-icon>search</mat-icon>
+        Pesquisar
       </button>
     </mat-card-actions>
   </mat-card>
 
   <!-- Table Container -->
   <div class="table-container mat-elevation-z8">
-    <table mat-table [dataSource]="dataSource">
+    <table [dataSource]="dataSource" mat-table>
 
       <!-- ID Column -->
       <ng-container matColumnDef="id">
-        <th mat-header-cell *matHeaderCellDef> ID </th>
-        <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+        <th *matHeaderCellDef mat-header-cell> ID</th>
+        <td *matCellDef="let element" mat-cell> {{ element.id }}</td>
       </ng-container>
 
       <!-- Data Column -->
       <ng-container matColumnDef="dataHora">
-        <th mat-header-cell *matHeaderCellDef> Data/Hora </th>
-        <td mat-cell *matCellDef="let element"> {{element.dataHora | date:'dd/MM/yyyy HH:mm'}} </td>
+        <th *matHeaderCellDef mat-header-cell> Data/Hora</th>
+        <td *matCellDef="let element" mat-cell> {{ element.dataHora | date:'dd/MM/yyyy HH:mm' }}</td>
       </ng-container>
 
       <!-- Origem Column -->
       <ng-container matColumnDef="origem">
-        <th mat-header-cell *matHeaderCellDef> Origem </th>
-        <td mat-cell *matCellDef="let element"> {{element.origem?.nome}} </td>
+        <th *matHeaderCellDef mat-header-cell> Origem</th>
+        <td *matCellDef="let element" mat-cell> {{ element.origem?.nome }}</td>
       </ng-container>
 
       <!-- Destino Column -->
       <ng-container matColumnDef="destino">
-        <th mat-header-cell *matHeaderCellDef> Destino </th>
-        <td mat-cell *matCellDef="let element"> {{element.destino?.nome}} </td>
+        <th *matHeaderCellDef mat-header-cell> Destino</th>
+        <td *matCellDef="let element" mat-cell> {{ element.destino?.nome }}</td>
       </ng-container>
 
       <!-- Valor Column -->
       <ng-container matColumnDef="valor">
-        <th mat-header-cell *matHeaderCellDef> Valor </th>
-        <td mat-cell *matCellDef="let element" style="color: green; font-weight: 500;">
-          {{element.valor | currency:'BRL'}}
+        <th *matHeaderCellDef mat-header-cell> Valor</th>
+        <td *matCellDef="let element" mat-cell style="color: green; font-weight: 500;">
+          {{ element.valor | currency:'BRL' }}
         </td>
       </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      <tr *matHeaderRowDef="displayedColumns" mat-header-row></tr>
+      <tr *matRowDef="let row; columns: displayedColumns;" mat-row></tr>
     </table>
   </div>
 

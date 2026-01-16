@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class BeneficioMapper {
 
-    public BeneficioDTO toDTO(Beneficio entity) {
+    public BeneficioDTO toDTO(final Beneficio entity) {
         if (entity == null) return null;
         return new BeneficioDTO(
                 entity.getId(),
@@ -18,7 +18,7 @@ public class BeneficioMapper {
         );
     }
 
-    public Beneficio toEntity(BeneficioDTO dto) {
+    public Beneficio toEntity(final BeneficioDTO dto) {
         if (dto == null) return null;
         return new Beneficio(
                 dto.getId(),

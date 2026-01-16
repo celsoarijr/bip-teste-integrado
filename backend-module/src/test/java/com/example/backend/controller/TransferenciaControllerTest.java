@@ -15,12 +15,15 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(TransferenciaController.class)
 class TransferenciaControllerTest {
@@ -38,10 +41,10 @@ class TransferenciaControllerTest {
     @DisplayName("GET /api/v1/transferencias - Should return list of transfers")
     void testFindAll() throws Exception {
         // 1. Mock Service Response
-        BeneficioDTO origem = new BeneficioDTO(1L, "Origem", "Desc", new BigDecimal("100.00"), true);
-        BeneficioDTO destino = new BeneficioDTO(2L, "Destino", "Desc", new BigDecimal("50.00"), true);
+        final BeneficioDTO origem = new BeneficioDTO(1L, "Origem", "Desc", new BigDecimal("100.00"), true);
+        final BeneficioDTO destino = new BeneficioDTO(2L, "Destino", "Desc", new BigDecimal("50.00"), true);
 
-        TransferenciaDTO dto = new TransferenciaDTO(
+        final TransferenciaDTO dto = new TransferenciaDTO(
                 1L,
                 LocalDateTime.now(),
                 new BigDecimal("50.00"),
@@ -49,7 +52,7 @@ class TransferenciaControllerTest {
                 destino
         );
 
-        when(service.findAll()).thenReturn(Arrays.asList(dto));
+        when(service.findAll()).thenReturn(List.of(dto));
 
         // 2. Perform Request & Verify
         mockMvc.perform(get("/api/v1/transferencias"))
@@ -64,16 +67,16 @@ class TransferenciaControllerTest {
     @DisplayName("POST /api/v1/transferencias - Should create transfer")
     void testRealizarTransferencia() throws Exception {
         // 1. Prepare Request Data (Using the inner class from Controller)
-        TransferenciaController.TransferenciaRequestDTO request = new TransferenciaController.TransferenciaRequestDTO();
+        final TransferenciaController.TransferenciaRequestDTO request = new TransferenciaController.TransferenciaRequestDTO();
         request.setOrigemId(1L);
         request.setDestinoId(2L);
         request.setValor(new BigDecimal("50.00"));
 
         // 2. Mock Service Response
-        BeneficioDTO origem = new BeneficioDTO(1L, "Origem", "Desc", new BigDecimal("50.00"), true); // Balance after transfer
-        BeneficioDTO destino = new BeneficioDTO(2L, "Destino", "Desc", new BigDecimal("100.00"), true);
+        final BeneficioDTO origem = new BeneficioDTO(1L, "Origem", "Desc", new BigDecimal("50.00"), true); // Balance after transfer
+        final BeneficioDTO destino = new BeneficioDTO(2L, "Destino", "Desc", new BigDecimal("100.00"), true);
 
-        TransferenciaDTO responseDTO = new TransferenciaDTO(
+        final TransferenciaDTO responseDTO = new TransferenciaDTO(
                 10L,
                 LocalDateTime.now(),
                 new BigDecimal("50.00"),
@@ -99,13 +102,13 @@ class TransferenciaControllerTest {
     @DisplayName("POST /api/v1/transferencias - Should return 400 Bad Request on Exception")
     void testRealizarTransferenciaError() throws Exception {
         // 1. Prepare Request Data
-        TransferenciaController.TransferenciaRequestDTO request = new TransferenciaController.TransferenciaRequestDTO();
+        final TransferenciaController.TransferenciaRequestDTO request = new TransferenciaController.TransferenciaRequestDTO();
         request.setOrigemId(1L);
         request.setDestinoId(2L);
         request.setValor(new BigDecimal("5000.00"));
 
         // 2. Mock Service Exception
-        String errorMessage = "Saldo insuficiente para realizar a transferência.";
+        final String errorMessage = "Saldo insuficiente para realizar a transferência.";
         when(service.realizarTransferencia(eq(1L), eq(2L), eq(new BigDecimal("5000.00"))))
                 .thenThrow(new IllegalArgumentException(errorMessage));
 

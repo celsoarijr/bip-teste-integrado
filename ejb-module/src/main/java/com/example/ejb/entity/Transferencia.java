@@ -1,6 +1,14 @@
 package com.example.ejb.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -31,7 +39,7 @@ public class Transferencia implements Serializable {
     public Transferencia() {
     }
 
-    public Transferencia(LocalDateTime dataHora, BigDecimal valor, Beneficio origem, Beneficio destino) {
+    public Transferencia(final LocalDateTime dataHora, final BigDecimal valor, final Beneficio origem, final Beneficio destino) {
         this.dataHora = dataHora;
         this.valor = valor;
         this.origem = origem;
@@ -43,7 +51,7 @@ public class Transferencia implements Serializable {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(final Long id) {
         this.id = id;
     }
 
@@ -51,7 +59,7 @@ public class Transferencia implements Serializable {
         return dataHora;
     }
 
-    public void setDataHora(LocalDateTime dataHora) {
+    public void setDataHora(final LocalDateTime dataHora) {
         this.dataHora = dataHora;
     }
 
@@ -59,7 +67,7 @@ public class Transferencia implements Serializable {
         return valor;
     }
 
-    public void setValor(BigDecimal valor) {
+    public void setValor(final BigDecimal valor) {
         this.valor = valor;
     }
 
@@ -67,7 +75,7 @@ public class Transferencia implements Serializable {
         return origem;
     }
 
-    public void setOrigem(Beneficio origem) {
+    public void setOrigem(final Beneficio origem) {
         this.origem = origem;
     }
 
@@ -75,7 +83,7 @@ public class Transferencia implements Serializable {
         return destino;
     }
 
-    public void setDestino(Beneficio destino) {
+    public void setDestino(final Beneficio destino) {
         this.destino = destino;
     }
 }

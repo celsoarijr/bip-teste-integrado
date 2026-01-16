@@ -1,17 +1,18 @@
 package com.example.backend.repository.spec;
 
 import com.example.backend.entity.Beneficio;
-import org.springframework.data.jpa.domain.Specification;
 import jakarta.persistence.criteria.Predicate;
+import org.springframework.data.jpa.domain.Specification;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 public class BeneficioSpecification {
 
-    public static Specification<Beneficio> filter(String nome, String descricao, BigDecimal valor, Boolean ativo) {
+    public static Specification<Beneficio> filter(final String nome, final String descricao, final BigDecimal valor, final Boolean ativo) {
         return (root, query, criteriaBuilder) -> {
-            List<Predicate> predicates = new ArrayList<>();
+            final List<Predicate> predicates = new ArrayList<>();
 
             // Filter by Nome (Contains, Case Insensitive)
             if (nome != null && !nome.isEmpty()) {
